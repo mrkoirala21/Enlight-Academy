@@ -1,4 +1,4 @@
-import { FACULTY_HIGHLIGHTS, INSTITUTIONAL_PILLARS } from '../data/academyData';
+import { CLINICAL_JOURNEY_STEPS, FACULTY_HIGHLIGHTS, INSTITUTIONAL_PILLARS } from '../data/academyData';
 
 export function InstitutionalStandards() {
   return (
@@ -29,6 +29,39 @@ export function InstitutionalStandards() {
                 <p className="text-sm text-[#3E4F45] leading-relaxed pl-8">
                   {pillar.description}
                 </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 4-Stage Learning Methodology (Moved cleanly from Home) */}
+        <div className="space-y-6 pt-10 border-t border-[#DCE3DE]">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-medium tracking-wide text-[#0E5A5A]">
+              Structured Learning Methodology
+            </p>
+            <h2 className="font-editorial text-3xl font-semibold tracking-tight text-[#102018]">
+              Four Stages From Classroom to Bedside Readiness
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CLINICAL_JOURNEY_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="bg-[#F7F9F7] border border-[#DCE3DE] rounded-xl p-5 flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-2.5">
+                  <span className="font-mono text-2xl font-semibold text-[#164424] tabular-nums block">
+                    {item.step}
+                  </span>
+                  <h3 className="font-editorial text-lg font-semibold text-[#102018] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#3E4F45] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

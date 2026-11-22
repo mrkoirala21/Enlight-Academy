@@ -1,5 +1,6 @@
-import { Activity, ArrowRight, HeartPulse, ShieldCheck, Stethoscope } from 'lucide-react';
-import { COURSE_PROGRAMS, CourseProgram } from '../data/academyData';
+import { Activity, ArrowRight, ArrowUpRight, HeartPulse, ShieldCheck, Stethoscope } from 'lucide-react';
+import { COURSE_PROGRAMS, CourseProgram, SIMULATION_STATIONS } from '../data/academyData';
+import { AcademyPhoto } from './AcademyPhoto';
 import { PageHeader } from './PageHeader';
 import { PageRoute } from '../utils/academyLogic';
 
@@ -164,6 +165,73 @@ export function SimulationPage({
                       className="px-4 py-2 text-xs font-semibold text-white bg-[#164424] hover:bg-[#0F3119] rounded-md transition-colors cursor-pointer"
                     >
                       Book Lab Cohort
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-Station Clinical Practice Suites (Moved cleanly from Home) */}
+      <section className="py-16 bg-[#0F3119] text-white border-b border-[#164424]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-xs font-medium tracking-wide text-[#BFEFD0]">
+              Clinical Simulation · Four Dedicated Practice Suites
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
+              Inside Our Kathmandu Practice Bays
+            </h2>
+            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+              Explore the four dedicated clinical environments built for IV/suturing drills, ACLS resuscitation megacodes, ICU ventilator checks, and 10-station OSCE assessments.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SIMULATION_STATIONS.map((station) => {
+              const prog = findProgram(station.programId);
+              return (
+                <article
+                  key={station.number}
+                  className="bg-[#164424] border border-white/15 rounded-xl p-6 flex flex-col justify-between gap-5"
+                >
+                  <div className="space-y-4">
+                    <AcademyPhoto
+                      src={station.imageSrc}
+                      alt={station.imageAlt}
+                      aspectClass="aspect-video"
+                      objectPositionClass="object-[50%_22%]"
+                    />
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono text-[#BFEFD0]">{station.number}</p>
+                      <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-white leading-snug">
+                        {station.title}
+                      </h3>
+                      <p className="text-sm text-white/85 leading-relaxed">{station.summary}</p>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+                    {prog ? (
+                      <button
+                        type="button"
+                        onClick={() => onSelectProgram(prog)}
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#BFEFD0] hover:text-white hover:underline cursor-pointer"
+                      >
+                        <span>Inspect Related Syllabus</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => onApplyProgram(station.programId)}
+                      className="px-4 py-2 text-xs font-semibold text-[#164424] bg-white hover:bg-[#F1F5F2] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      Book Lab Slot
                     </button>
                   </div>
                 </article>

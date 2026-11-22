@@ -522,6 +522,222 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
       'Readiness for supervisory and administrative roles in clinics and NGOs',
     ],
   },
+  {
+    id: 'phlebotomy-iv-cannulation',
+    code: 'EA-SKL-101',
+    category: 'Clinical Skills Training',
+    group: 'nursing',
+    title: 'Phlebotomy & IV Cannulation',
+    subtitle: 'Venipuncture order of draw, peripheral IV cannulation, fluid priming, and complication safety',
+    targetAudience: 'Staff Nurses, Lab Technicians, Paramedics & Nursing Students',
+    deliveryModes: ['Clinical Simulation', 'Live Classes'],
+    duration: '1 – 2 Weeks Intensive',
+    affiliation: 'Enlight Clinical Skills Simulation Division',
+    summary:
+      'Hands-on training in aseptic venipuncture, peripheral intravenous cannulation on realistic vein arm trainers, vacutainer order of draw, and phlebitis/infiltration prevention.',
+    syllabusModules: [
+      '01. Peripheral Venous Anatomy, Vein Selection & Aseptic Prep',
+      '02. Vacutainer & Butterfly Phlebotomy Order of Draw Standards',
+      '03. IV Cannula Insertion, Flushing, Securement & Drip Rate Setup',
+      '04. Needle-Stick Prevention, Hematoma Control & Patient Comfort',
+    ],
+    outcomes: [
+      'Confident first-attempt IV access and safe diagnostic blood collection',
+      'Strict adherence to infection prevention and sharps safety protocols',
+    ],
+  },
+  {
+    id: 'injection-administration-skills',
+    code: 'EA-SKL-102',
+    category: 'Clinical Skills Training',
+    group: 'nursing',
+    title: 'Injection Administration Skills',
+    subtitle: 'Safe intramuscular, intravenous, subcutaneous, and intradermal medication delivery drills',
+    targetAudience: 'Nursing Graduates, Health Assistants & Allied Care Trainees',
+    deliveryModes: ['Clinical Simulation', 'Live Classes'],
+    duration: '1 Week Practical Lab',
+    affiliation: 'Enlight Medication Safety Curriculum',
+    summary:
+      'Structured practical coaching on medication dosage calculation, Z-track intramuscular landmarking, intradermal AST testing, and safe anaphylaxis emergency preparedness.',
+    syllabusModules: [
+      '01. Medication Rights, Ampoule/Vial Drawing & Dosage Math',
+      '02. IM Anatomical Landmarks (Deltoid, Ventrogluteal, Vastus Lateralis)',
+      '03. Intradermal Skin Testing, Subcutaneous Insulin & Anticoagulants',
+      '04. Safe Recapping Alternatives & Acute Reaction Escalation',
+    ],
+    outcomes: [
+      'Error-free parenteral medication preparation and site landmarking',
+      'Verified confidence across IM, SC, ID, and IV bolus routes',
+    ],
+  },
+  {
+    id: 'basic-suturing-wound-care',
+    code: 'EA-SKL-103',
+    category: 'Clinical Skills Training',
+    group: 'emergency',
+    title: 'Basic Suturing & Wound Care',
+    subtitle: 'Simple interrupted suturing, surgical instrument handling, wound irrigation, and dressing protocols',
+    targetAudience: 'Nurses, Paramedics, Interns & Foreign Medical Graduates',
+    deliveryModes: ['Clinical Simulation', 'Live Classes'],
+    duration: '2 Weeks Practical Lab',
+    affiliation: 'Enlight Surgical & Trauma Skills Division',
+    summary:
+      'Step-by-step hands-on skills workshop teaching laceration assessment, local infiltration safety, simple interrupted and mattress suturing, knot security, and modern sterile wound dressings.',
+    syllabusModules: [
+      '01. Wound Classification, Debridement & Sterile Field Preparation',
+      '02. Needle Driver Ergonomics, Forceps Control & Suture Selection',
+      '03. Simple Interrupted, Continuous & Vertical Mattress Suturing',
+      '04. Post-Repair Dressing Selection, Suture Removal & Tetanus Check',
+    ],
+    outcomes: [
+      'Precise tissue handling and secure instrument knot tying on skin pads',
+      'Clean aseptic dressing and infection-preventive wound follow-up',
+    ],
+  },
+  {
+    id: 'urinary-catheterization',
+    code: 'EA-SKL-104',
+    category: 'Clinical Skills Training',
+    group: 'nursing',
+    title: 'Urinary Catheterization & Asepsis',
+    subtitle: 'Male and female Foley catheter insertion, ANTT sterile draping, and CAUTI bundle care',
+    targetAudience: 'Registered Nurses, Clinical Trainees & Care Practitioners',
+    deliveryModes: ['Clinical Simulation', 'Live Classes'],
+    duration: '1 Week Practical Lab',
+    affiliation: 'Enlight Nursing & IPC Division',
+    summary:
+      'Manikin-guided training on Aseptic Non-Touch Technique (ANTT) for male and female indwelling urinary catheterization, specimen sampling, bladder irrigation, and CAUTI prevention.',
+    syllabusModules: [
+      '01. Indications, Contraindications & Catheter French Sizing',
+      '02. Aseptic Non-Touch Technique (ANTT) & Sterile Tray Setup',
+      '03. Male & Female Insertion Technique & Balloon Inflation Safety',
+      '04. Closed Drainage Maintenance, Documentation & Safe Removal',
+    ],
+    outcomes: [
+      'Zero-contamination sterile catheterization competency on OSCE manikins',
+      'Evidence-based reduction of catheter-associated urinary infections',
+    ],
+  },
+  {
+    id: 'airway-management-intubation',
+    code: 'EA-EMG-105',
+    category: 'Emergency & Airway Skills',
+    group: 'emergency',
+    title: 'Airway Management & Intubation',
+    subtitle: 'OPA/NPA adjuncts, supraglottic LMAs, endotracheal intubation assist, and suctioning',
+    targetAudience: 'ICU/ER Nurses, Medical Officers & Paramedic Responders',
+    deliveryModes: ['Clinical Simulation', 'Live Classes'],
+    duration: '1 – 2 Weeks Intensive',
+    affiliation: 'Enlight Emergency & Resuscitation Lab',
+    summary:
+      'Focused airway lab developing rapid airway patency assessment, manual jaw-thrust/bag-valve-mask oxygenation, supraglottic airway placement, and difficult-airway trolley preparation.',
+    syllabusModules: [
+      '01. Airway Anatomy, Obstruction Recognition & Positioning',
+      '02. Two-Person BVM Ventilation, OPA/NPA & Suctioning Drills',
+      '03. Laryngeal Mask Airway (LMA) & Endotracheal Intubation Prep',
+      '04. Capnography Confirmation, Tube Securement & Emergency Plan B',
+    ],
+    outcomes: [
+      'Confident rapid airway rescue prior to and during RSI intubation',
+      'Accurate waveform capnography and cuff-pressure verification',
+    ],
+  },
+  {
+    id: 'maternal-newborn-clinical-skills',
+    code: 'EA-MAT-106',
+    category: 'Clinical Skills Training',
+    group: 'nursing',
+    title: 'Maternal & Newborn Clinical Skills',
+    subtitle: 'Antenatal checks, safe labor monitoring, APGAR scoring, and neonatal resuscitation',
+    targetAudience: 'Staff Nurses, Midwives & Maternal Health Trainees',
+    deliveryModes: ['Clinical Simulation', 'Live Classes'],
+    duration: '3 Weeks Simulation',
+    affiliation: 'Enlight Maternal & Neonatal Care Division',
+    summary:
+      'Simulation-based training in partograph labor progress monitoring, postpartum hemorrhage readiness, newborn APGAR assessment, thermal stabilization, and Helping Babies Breathe resuscitation drills.',
+    syllabusModules: [
+      '01. Antenatal Fundal Assessment, Fetal Heart Monitoring & Risk Screening',
+      '02. Normal Delivery Assistance, AMTSL & PPH Emergency Response',
+      '03. Essential Newborn Care, APGAR Scoring & Thermoregulation',
+      '04. Neonatal Bag-Mask Resuscitation & Maternal Postpartum Rounds',
+    ],
+    outcomes: [
+      'Structured delivery room readiness and immediate newborn transition care',
+      'Early recognition and team escalation for obstetric emergencies',
+    ],
+  },
+  {
+    id: 'dementia-elderly-caregiver',
+    code: 'EA-CG-302',
+    category: 'Caregiver & Age Care',
+    group: 'accredited',
+    title: 'Dementia & Elderly Caregiver Training',
+    subtitle: 'Person-centred memory care, wandering safety, communication skills, and geriatric mobility',
+    targetAudience: 'Caregivers, Family Carers & Home Care Professionals',
+    deliveryModes: ['Clinical Simulation', 'Live Classes'],
+    duration: '6 Weeks Specialisation',
+    affiliation: 'Enlight Age Care & Dementia Division',
+    summary:
+      'Specialised caregiver track focused on compassionate support for older adults living with Alzheimer’s and dementia, covering de-escalation, sensory routines, nutrition support, and home fall prevention.',
+    syllabusModules: [
+      '01. Understanding Dementia Stages & Empathetic Communication',
+      '02. Managing Agitation, Sundowning & Safe Home Environmental Design',
+      '03. Assisting Swallowing, Hydration & Cognitive Daily Routines',
+      '04. Safe Transfer Mobility, Pressure Ulcer Prevention & Family Coaching',
+    ],
+    outcomes: [
+      'Competency supporting memory-care clients at home or residential facilities',
+      'Clear behavioural de-escalation and family guidance checklists',
+    ],
+  },
+  {
+    id: 'autism-caregiver-training',
+    code: 'EA-CG-303',
+    category: 'Caregiver & Developmental Support',
+    group: 'accredited',
+    title: 'Autism Caregiver Training (390 Hours)',
+    subtitle: 'Sensory-safe routines, play-based communication, behavioural support, and CTEVT alignment',
+    targetAudience: 'Special Needs Caregivers, Parents & Early Support Assistants',
+    deliveryModes: ['Live Classes', 'Clinical Simulation'],
+    duration: '390 Hours (CTEVT Aligned)',
+    affiliation: 'CTEVT Curriculum Standards & Developmental Support Team',
+    summary:
+      'Structured 390-hour training equipping caregivers and parents with practical strategies in sensory integration, visual schedules, play-based social engagement, and safe daily support for children on the autism spectrum.',
+    syllabusModules: [
+      '01. Foundations of Autism Spectrum & Sensory Processing Differences',
+      '02. Visual Communication Supports & Positive Behavioural Guidance',
+      '03. Play-Based Learning & Safe Small-Group Routine Structuring',
+      '04. Inclusive Family Collaboration & Practical Supervised Placement',
+    ],
+    outcomes: [
+      'Readiness to support autistic children across home and learning centres',
+      'Structured individualised daily support planning competencies',
+    ],
+  },
+  {
+    id: 'postpartum-doula-training',
+    code: 'EA-CG-304',
+    category: 'Caregiver & Family Care',
+    group: 'accredited',
+    title: 'Postpartum Doula & Newborn Care Training',
+    subtitle: 'Maternal recovery monitoring, lactation guidance, infant soothing, and family transitions',
+    targetAudience: 'Aspiring Postpartum Doulas, Caregivers & Maternity Assistants',
+    deliveryModes: ['Live Classes', 'Clinical Simulation'],
+    duration: '6 Weeks Specialisation',
+    affiliation: 'Enlight Maternal & Family Support Division',
+    summary:
+      'Hands-on caregiver programme preparing practitioners to support new mothers during the fourth trimester—covering postpartum warning signs, evidence-based feeding support, safe newborn sleep, and home recovery routines.',
+    syllabusModules: [
+      '01. Postpartum Physical & Emotional Recovery Warning Signs',
+      '02. Evidence-Based Latch, Feeding & Maternal Nutrition Support',
+      '03. Newborn Bathing, Umbilical Care & Safe Sleep Practices',
+      '04. Culturally Sensitive Family Coaching & Home Care Planning',
+    ],
+    outcomes: [
+      'Confident bedside support for mothers and newborns in home settings',
+      'Prompt recognition of postpartum red flags requiring medical referral',
+    ],
+  },
 ];
 
 export const OUR_SERVICES: AcademyServiceItem[] = [
@@ -907,4 +1123,90 @@ export const ACADEMIC_UPDATES: AcademicUpdateItem[] = [
     actionLabel: 'Submit Inquiry',
   },
 ];
+
+export interface SimulationStationItem {
+  number: string;
+  title: string;
+  imageSrc: string;
+  imageAlt: string;
+  summary: string;
+  programId: string;
+}
+
+export const SIMULATION_STATIONS: SimulationStationItem[] = [
+  {
+    number: 'Station 01',
+    title: 'General Clinical Skills Bay',
+    imageSrc: '/src/assets/images/clinical_skills_iv_suturing_lab_1795334090767.jpg',
+    imageAlt:
+      'Nursing students practicing IV cannulation and sterile wound suturing on anatomical simulation arm models',
+    summary:
+      'Phlebotomy & IV cannulation, injection safety, urinary catheterization, basic suturing, patient positioning, and aseptic nursing care.',
+    programId: 'phlebotomy-iv-cannulation',
+  },
+  {
+    number: 'Station 02',
+    title: 'Emergency & Resuscitation Room',
+    imageSrc: '/assets/aistudio/image_2775743c.png',
+    imageAlt:
+      'Clinical team performing AHA ACLS chest compressions and bag-mask airway resuscitation on simulation manikin',
+    summary:
+      'AHA/Non-AHA BLS & ACLS megacodes, CPR/AED deployment, advanced airway intubation, hemorrhage control, and acute shock response.',
+    programId: 'aha-non-aha-bls-acls',
+  },
+  {
+    number: 'Station 03',
+    title: 'ICU Ventilator & Maternal-Newborn Bay',
+    imageSrc: '/src/assets/images/maternal_newborn_simulation_bay_1795334091211.jpg',
+    imageAlt:
+      'Nursing trainees assessing neonatal manikin and patient monitor inside Kathmandu maternal and ICU simulation bay',
+    summary:
+      'Mechanical ventilation modes, ABG interpretation, hemodialysis priming, normal delivery practice, APGAR checks, and neonatal resuscitation.',
+    programId: 'maternal-newborn-clinical-skills',
+  },
+  {
+    number: 'Station 04',
+    title: 'OSCE & Exam Assessment Suite',
+    imageSrc: '/src/assets/images/osce_assessment_station_1795334090783.jpg',
+    imageAlt:
+      'Candidate nurse performing timed patient assessment under senior OSCE examiner rubric review',
+    summary:
+      'Timed 10-station NMC UK OSCE circuits, APIE clinical planning, OT scrubbing audits, and competency evaluations with examiner rubrics.',
+    programId: 'global-nursing-licensure',
+  },
+];
+
+export interface ClinicalJourneyStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export const CLINICAL_JOURNEY_STEPS: ClinicalJourneyStep[] = [
+  {
+    step: '01',
+    title: 'Skill & Credential Screening',
+    description:
+      'Baseline counselling review of your academic council registration (PCL, B.Sc., MBBS, or Caregiver), career destination, and batch schedule.',
+  },
+  {
+    step: '02',
+    title: 'Hands-On Simulation Drills',
+    description:
+      'Guided bedside practice across manikins, IV/suturing arms, ICU ventilators, airway heads, and maternal-newborn stations in small cohorts.',
+  },
+  {
+    step: '03',
+    title: 'Live Classes & Timed Mock Exams',
+    description:
+      'Daily faculty instruction paired with Next-Gen NCLEX CAT simulators, NNC CBT question banks, and timed examiner-scored OSCE stations.',
+  },
+  {
+    step: '04',
+    title: 'Accredited Certification & Placement Prep',
+    description:
+      'Competency-verified AHA/Non-AHA, City & Guilds (UK), CTEVT short course, or Fellowship dossiers backed by faculty career guidance.',
+  },
+];
+
 

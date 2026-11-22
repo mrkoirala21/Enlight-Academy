@@ -4,8 +4,10 @@ import {
   ACADEMY_FACTS,
   ACADEMY_FAQS,
   ACADEMIC_UPDATES,
+  CLINICAL_JOURNEY_STEPS,
   COURSE_PROGRAMS,
   LICENSURE_TRACKS,
+  SIMULATION_STATIONS,
 } from '../data/academyData';
 import {
   buildWhatsAppUrl,
@@ -41,7 +43,7 @@ test('parseRouteFromLocation and getPathForRoute resolve all 6 academy pages', (
 test('filterPrograms returns all programmes when group is all and query is empty', () => {
   const results = filterPrograms(COURSE_PROGRAMS, 'all', '');
   assert.equal(results.length, COURSE_PROGRAMS.length);
-  assert.equal(results.length, 18);
+  assert.equal(results.length, 27);
 });
 
 test('filterPrograms filters by group and Our Services keywords accurately', () => {
@@ -237,4 +239,15 @@ test('ACADEMIC_UPDATES reference valid COURSE_PROGRAMS and filter by deadline or
   assert.ok(cohorts.length > 0);
   assert.equal(deadlines.length + cohorts.length, ACADEMIC_UPDATES.length);
 });
+
+test('SIMULATION_STATIONS and CLINICAL_JOURNEY_STEPS map cleanly to valid academy programmes', () => {
+  const validProgramIds = new Set(COURSE_PROGRAMS.map((p) => p.id));
+  assert.equal(SIMULATION_STATIONS.length, 4);
+  for (const station of SIMULATION_STATIONS) {
+    assert.ok(validProgramIds.has(station.programId), `Invalid station programId: ${station.programId}`);
+    assert.ok(station.imageSrc.startsWith('/'), `Invalid station imageSrc: ${station.imageSrc}`);
+  }
+  assert.equal(CLINICAL_JOURNEY_STEPS.length, 4);
+});
+
 

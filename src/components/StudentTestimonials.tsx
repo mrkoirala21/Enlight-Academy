@@ -29,6 +29,7 @@ export function StudentTestimonials({
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [selectedExam, setSelectedExam] = useState<LicensureExamFilter>('all');
+  const [showAll, setShowAll] = useState<boolean>(false);
   const [retryToken, setRetryToken] = useState<number>(0);
 
   useEffect(() => {
@@ -66,28 +67,26 @@ export function StudentTestimonials({
     () => filterTestimonialsByExam(testimonials, selectedExam),
     [testimonials, selectedExam]
   );
+  const displayedStories = showAll || selectedExam !== 'all' ? visibleStories : visibleStories.slice(0, 3);
 
   return (
     <section
       id="student-testimonials"
       aria-labelledby="student-testimonials-heading"
-      className="py-16 bg-white border-b border-[#DCE3DE]"
+      className="py-12 bg-white border-b border-[#DCE3DE]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
             <p className="text-xs font-medium tracking-wide text-[#0E5A5A]">
               Student Testimonials · Verified Licensure Pass Stories
             </p>
             <h2
               id="student-testimonials-heading"
-              className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-[#102018] text-balance"
+              className="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight text-[#102018] text-balance"
             >
               Graduates Passing National &amp; International Licensure Exams
             </h2>
-            <p className="text-sm sm:text-base text-[#3E4F45] leading-relaxed">
-              Stories from registered nurses and clinicians who completed Enlight Academy’s live classes, adaptive mock test series, and OSCE simulation labs.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 shrink-0">
@@ -102,7 +101,7 @@ export function StudentTestimonials({
             <button
               type="button"
               onClick={onApplyLicensure}
-              className="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#164424] hover:bg-[#0F3119] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+              className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#164424] hover:bg-[#0F3119] rounded-md transition-colors cursor-pointer whitespace-nowrap"
             >
               Join Next Licensure Cohort
             </button>
@@ -110,7 +109,7 @@ export function StudentTestimonials({
         </div>
 
         {/* Exam Filter Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#EEF2EF]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#EEF2EF]">
           <div
             role="tablist"
             aria-label="Filter student testimonials by licensure exam"
@@ -124,8 +123,11 @@ export function StudentTestimonials({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setSelectedExam(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-md border cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164424] ${
+                  onClick={() => {
+                    setSelectedExam(tab.id);
+                    setShowAll(false);
+                  }}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md border cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164424] ${
                     isSelected
                       ? 'bg-[#164424] text-white border-[#164424]'
                       : 'bg-[#F7F9F7] text-[#3E4F45] border-[#DCE3DE] hover:border-[#164424]/50 hover:text-[#102018]'
@@ -148,7 +150,7 @@ export function StudentTestimonials({
 
           <p className="text-xs text-[#56695E] tabular-nums">
             {status === 'loaded'
-              ? `Showing ${visibleStories.length} of ${testimonials.length} pass stories`
+              ? `Showing ${displayedStories.length} of ${visibleStories.length} pass stories`
               : status === 'loading'
               ? 'Loading graduate outcomes...'
               : 'Story feed unavailable'}
@@ -222,49 +224,65 @@ export function StudentTestimonials({
         )}
 
         {/* Loaded Testimonials Grid */}
-        {status === 'loaded' && visibleStories.length > 0 && (
-          <div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            data-testid="student-testimonials-grid"
-          >
-            {visibleStories.map((story) => (
-              <article
-                key={story.id}
-                className="bg-[#F7F9F7] border border-[#DCE3DE] rounded-xl p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="text-xs font-mono text-[#0E5A5A]">
-                      <span>{story.examLabel}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span className="tabular-nums">{story.passedYear}</span>
+        {status === 'loaded' && displayedStories.length > 0 && (
+          <>
+            <div
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+              data-testid="student-testimonials-grid"
+            >
+              {displayedStories.map((story) => (
+                <article
+                  key={story.id}
+                  className="bg-[#F7F9F7] border border-[#DCE3DE] rounded-xl p-5 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="text-xs font-mono text-[#0E5A5A]">
+                        <span>{story.examLabel}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="tabular-nums">{story.passedYear}</span>
+                      </div>
+                      <Quote className="h-4 w-4 text-[#164424]/60 shrink-0 mt-0.5" aria-hidden="true" />
                     </div>
-                    <Quote className="h-4 w-4 text-[#164424]/60 shrink-0 mt-0.5" aria-hidden="true" />
+
+                    <blockquote className="text-xs sm:text-sm text-[#102018] leading-relaxed">
+                      “{story.quote}”
+                    </blockquote>
                   </div>
 
-                  <blockquote className="text-sm text-[#102018] leading-relaxed">
-                    “{story.quote}”
-                  </blockquote>
-                </div>
+                  <div className="pt-3 border-t border-[#DCE3DE] space-y-2">
+                    <div>
+                      <p className="font-editorial text-base font-semibold text-[#102018]">
+                        {story.studentName}
+                      </p>
+                      <p className="text-xs text-[#4A5D52]">
+                        {story.role} · {story.organization}
+                      </p>
+                    </div>
 
-                <div className="pt-4 border-t border-[#DCE3DE] space-y-2.5">
-                  <div>
-                    <p className="font-editorial text-base font-semibold text-[#102018]">
-                      {story.studentName}
-                    </p>
-                    <p className="text-xs text-[#4A5D52]">
-                      {story.role} · {story.organization}
-                    </p>
+                    <div className="pt-2 border-t border-[#EEF2EF] space-y-0.5 text-xs">
+                      <p className="font-semibold text-[#164424]">{story.outcome}</p>
+                      <p className="text-[#56695E]">{story.studyMode}</p>
+                    </div>
                   </div>
+                </article>
+              ))}
+            </div>
 
-                  <div className="pt-2 border-t border-[#EEF2EF] space-y-0.5 text-xs">
-                    <p className="font-semibold text-[#164424]">{story.outcome}</p>
-                    <p className="text-[#56695E]">{story.studyMode}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+            {selectedExam === 'all' && visibleStories.length > 3 && (
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="px-4 py-2 text-xs font-semibold text-[#164424] bg-[#F7F9F7] hover:bg-white border border-[#DCE3DE] hover:border-[#164424] rounded-md transition-colors cursor-pointer"
+                >
+                  {showAll
+                    ? 'Show Fewer Stories'
+                    : `View All ${visibleStories.length} Graduate Pass Stories`}
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

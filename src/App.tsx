@@ -10,6 +10,7 @@ import { Navbar } from './components/Navbar';
 import { PageHeader } from './components/PageHeader';
 import { ProgramCatalog } from './components/ProgramCatalog';
 import { ProgramDetailModal } from './components/ProgramDetailModal';
+import { ServicesSection } from './components/ServicesSection';
 import { SimulationPage } from './components/SimulationPage';
 import { FloatingSupportWidget } from './components/FloatingSupportWidget';
 import { FAQ } from './components/FAQ';
@@ -105,7 +106,6 @@ export default function App() {
             <HomeOverviewSections
               onNavigate={navigateTo}
               onSelectProgram={(program) => setSelectedProgram(program)}
-              onApplyProgram={(program) => handleApplyForProgram(program.id)}
               onApplyProgramId={(programId) => handleApplyForProgram(programId)}
             />
           </>
@@ -123,6 +123,10 @@ export default function App() {
             <ProgramCatalog
               onSelectProgram={(program) => setSelectedProgram(program)}
               onApplyProgram={(program) => handleApplyForProgram(program.id)}
+            />
+            <ServicesSection
+              onSelectProgram={(program) => setSelectedProgram(program)}
+              onApplyProgramId={(programId) => handleApplyForProgram(programId)}
             />
           </>
         )}
