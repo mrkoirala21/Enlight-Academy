@@ -20,7 +20,7 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#0F3119] text-white border-t border-[#164424]">
+    <footer className="no-print bg-[#0F3119] text-white border-t border-[#164424]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 space-y-8">
         {/* 4-Column Structured Directory */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-white/15">

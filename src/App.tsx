@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { COURSE_PROGRAMS, CourseProgram } from './data/academyData';
 import { AdmissionsSection, SubmittedInquiry } from './components/AdmissionsSection';
+import { CertificateStudio } from './components/CertificateStudio';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { HomeOverviewSections } from './components/HomeOverviewSections';
@@ -26,6 +27,7 @@ const ROUTE_TITLES: Record<PageRoute, string> = {
   simulation: 'Simulation — Enlight Academy Pvt. Ltd.',
   faculty: 'Faculty — Enlight Academy Pvt. Ltd.',
   admissions: 'Admissions — Enlight Academy Pvt. Ltd.',
+  certificates: 'Certificates — Enlight Academy Pvt. Ltd.',
 };
 
 export default function App() {
@@ -180,6 +182,19 @@ export default function App() {
                 document.getElementById('admissions')?.scrollIntoView({ behavior: 'smooth' });
               }}
             />
+          </>
+        )}
+
+        {currentRoute === 'certificates' && (
+          <>
+            <PageHeader
+              kicker="Certificate Editor · Print & Export Ready"
+              title="Completion Certificate Studio"
+              description="Personalise the participant full name, training programme title, venue, instructor, and completion date on Enlight Academy’s official completion certificate."
+              currentLabel="Certificates"
+              onNavigate={navigateTo}
+            />
+            <CertificateStudio />
           </>
         )}
       </main>

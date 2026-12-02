@@ -13,7 +13,8 @@ export type PageRoute =
   | 'licensure'
   | 'simulation'
   | 'faculty'
-  | 'admissions';
+  | 'admissions'
+  | 'certificates';
 
 export const PAGE_ROUTES: { id: PageRoute; path: string; label: string }[] = [
   { id: 'programs', path: '/programs', label: 'Programs' },
@@ -35,7 +36,8 @@ export function parseRouteFromLocation(pathname: string, hash = ''): PageRoute {
     candidate === 'licensure' ||
     candidate === 'simulation' ||
     candidate === 'faculty' ||
-    candidate === 'admissions'
+    candidate === 'admissions' ||
+    candidate === 'certificates'
   ) {
     return candidate;
   }
@@ -446,3 +448,139 @@ export function filterAcademicUpdates(
   return updates.filter((item) => item.type === filter);
 }
 
+export interface CertificateDraft {
+  participantName: string;
+  trainingName: string;
+  refNo: string;
+  regNo: string;
+  venue: string;
+  scheduleNote: string;
+  instructorName: string;
+  instructorSignature: string;
+  completionDate: string;
+}
+
+export const DEFAULT_CERTIFICATE_DRAFT: CertificateDraft = {
+  participantName: "Participant's Full Name",
+  trainingName: 'INFECTION PREVENTION TRAINING',
+  refNo: 'EA-2026/001',
+  regNo: '294810/079/080',
+  venue: 'Enlight Academy Hall',
+  scheduleNote: 'held over 2 days on Mangsir 17 & 18',
+  instructorName: 'DR. RAMESH ADHIKARI',
+  instructorSignature: 'R. Adhikari',
+  completionDate: '2026-12-01',
+};
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function formatCertificateParticipantName(rawName: string): string {
+  const trimmed = rawName.trim();
+  return trimmed.length > 0 ? trimmed : "[ Participant's Full Name ]";
+}
+
+export function formatCertificateTrainingName(rawTraining: string): string {
+  const trimmed = rawTraining.trim();
+  return (trimmed.length > 0 ? trimmed : 'INFECTION PREVENTION TRAINING').toUpperCase();
+}
+
+export function sanitizeCertificateFilename(participantName: string): string {
+  const slug = participantName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug ? `${slug}-certificate.html` : 'enlight-academy-certificate.html';
+}
+
+export function buildCertificateHtmlDocument(draft: CertificateDraft, logoUrl: string): string {
+  const participant = escapeHtml(formatCertificateParticipantName(draft.participantName));
+  const training = escapeHtml(formatCertificateTrainingName(draft.trainingName));
+  const refNo = escapeHtml(draft.refNo.trim() || 'XXX/2026');
+  const regNo = escapeHtml(draft.regNo.trim() || 'XXXXXX/XXX/XXX');
+  const venue = escapeHtml(draft.venue.trim() || 'Kathmandu Training Hall');
+  const scheduleNote = escapeHtml(draft.scheduleNote.trim() || 'held over 2 days on Mangsir 17 & 18');
+  const instructorName = escapeHtml((draft.instructorName.trim() || 'INSTRUCTOR NAME').toUpperCase());
+  const instructorSignature = escapeHtml(draft.instructorSignature.trim() || 'Signature');
+  const completionDate = escapeHtml(draft.completionDate.trim() || 'YYYY-MM-DD');
+  const safeLogoUrl = escapeHtml(logoUrl);
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${training} Certificate — ${participant}</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Mukta:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  body { margin: 0; background: #f4f6f4; display: flex; justify-content: center; padding: 24px; font-family: 'Mukta', sans-serif; }
+  @media print { body { background: #ffffff; padding: 0; } }
+</style>
+</head>
+<body>
+<div style="position: relative; width: 1050px; height: 1485px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; font-family: 'Mukta', sans-serif;">
+  <svg width="300" height="300" viewBox="0 0 320 320" style="position: absolute; top: 18px; left: 18px;" aria-hidden="true">
+    <polygon points="0,0 320,0 0,320" fill="#123A22"></polygon>
+    <polygon points="0,0 230,0 0,230" fill="#7FA9D6"></polygon>
+  </svg>
+  <svg width="300" height="300" viewBox="0 0 320 320" style="position: absolute; bottom: 18px; right: 18px;" aria-hidden="true">
+    <polygon points="320,320 0,320 320,0" fill="#123A22"></polygon>
+    <polygon points="320,320 90,320 320,90" fill="#7FA9D6"></polygon>
+  </svg>
+  <div style="position: absolute; inset: 18px; border: 2px solid #123A22; pointer-events: none; z-index: 10;" aria-hidden="true"></div>
+
+  <div style="position: absolute; top: 48px; right: 60px; display: flex; gap: 8px;">
+    <div style="width: 22px; height: 22px; background: #123A22;"></div>
+    <div style="width: 22px; height: 22px; background: #123A22;"></div>
+    <div style="width: 22px; height: 22px; background: #7FA9D6;"></div>
+  </div>
+
+  <div style="position: absolute; top: 96px; left: 335px; font-weight: 700; font-size: 20px; color: #123A22;">REF.NO. ${refNo}</div>
+  <div style="position: absolute; top: 94px; right: 60px; width: 320px; text-align: center; font-weight: 500; font-size: 16px; color: #123A22; border-top: 1px solid #123A22; padding-top: 8px;">REG.NO. ${regNo}</div>
+
+  <div style="position: absolute; top: 176px; left: 0; width: 1050px; text-align: center;">
+    <div style="width: 112px; height: 108px; margin: 0 auto; border-radius: 50%; background: #FFFFFF; box-shadow: 0 6px 16px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center;">
+      <img src="${safeLogoUrl}" alt="Enlight Academy logo" style="width: 86px; height: 82px; object-fit: contain;">
+    </div>
+  </div>
+
+  <div style="position: absolute; top: 322px; left: 0; width: 1050px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 54px; color: #123A22; letter-spacing: 1px;">Certificate of Completion</div>
+  <div style="position: absolute; top: 420px; left: 0; width: 1050px; text-align: center; font-weight: 500; font-size: 24px; color: #2C2C2C;">This certificate is hereby bestowed upon</div>
+
+  <div style="position: absolute; top: 470px; left: 135px; width: 780px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 46px; color: #123A22; border-bottom: 2px solid #CFCFCF; padding-bottom: 14px;">${participant}</div>
+
+  <div style="position: absolute; top: 580px; left: 125px; width: 800px; text-align: center; font-weight: 500; font-size: 24px; line-height: 1.55; color: #2C2C2C;">
+    for the exceptional performance that leads to the successful completion of
+    <span style="font-weight: 800; color: #123A22;">${training}</span>
+    conducted at <span style="font-weight: 700;">${venue}</span>, Kathmandu, Nepal by Enlight Academy, ${scheduleNote}.
+  </div>
+
+  <div style="position: absolute; top: 970px; left: 0; width: 1050px; text-align: center; font-weight: 500; font-size: 22px; color: #2C2C2C;">This certificate is awarded by :</div>
+
+  <div style="position: absolute; top: 1050px; left: 150px; width: 320px; text-align: center;">
+    <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 36px; color: #123A22;">Sahara</div>
+    <div style="border-top: 2px solid #123A22; margin-top: 8px; padding-top: 10px; font-weight: 800; font-size: 20px; color: #123A22; letter-spacing: 1px;">MRS. SAHARA ACHARYA</div>
+    <div style="font-weight: 500; font-size: 19px; color: #2C2C2C;">Managing Director</div>
+  </div>
+
+  <div style="position: absolute; top: 1050px; right: 150px; width: 320px; text-align: center;">
+    <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 36px; color: #123A22;">${instructorSignature}</div>
+    <div style="border-top: 2px solid #123A22; margin-top: 8px; padding-top: 10px; font-weight: 800; font-size: 20px; color: #123A22; letter-spacing: 1px;">${instructorName}</div>
+    <div style="font-weight: 500; font-size: 19px; color: #2C2C2C;">Training Instructor</div>
+  </div>
+
+  <div style="position: absolute; top: 1232px; left: 0; width: 1050px; text-align: center;">
+    <div style="display: inline-block; border-bottom: 2px solid #123A22; font-weight: 700; font-size: 22px; color: #123A22; padding: 0 10px 4px 10px;">${completionDate}</div>
+    <div style="font-weight: 700; font-size: 20px; color: #2C2C2C; margin-top: 6px;">Date of completion</div>
+  </div>
+</div>
+</body>
+</html>`;
+}

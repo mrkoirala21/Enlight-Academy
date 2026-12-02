@@ -18,8 +18,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#DCE3DE]">
-      <div className="max-w-[1200px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-8">
+    <header className="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#DCE3DE]">
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 md:gap-6">
         {/* Zone 1: Brand wordmark + official emblem */}
         <a
           href="/"
@@ -40,7 +40,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         {/* Zone 2: Single-line institutional navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-[#3E4F45]"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#3E4F45]"
         >
           <a
             href="/"

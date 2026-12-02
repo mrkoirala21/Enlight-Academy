@@ -10,34 +10,41 @@ import {
   SIMULATION_STATIONS,
 } from '../data/academyData';
 import {
+  buildCertificateHtmlDocument,
   buildWhatsAppUrl,
   countFaqsByTopic,
   countProgramsByGroup,
   countTestimonialsByExam,
+  DEFAULT_CERTIFICATE_DRAFT,
   filterAcademicUpdates,
   filterFaqsByTopic,
   filterPrograms,
   filterTestimonialsByExam,
+  formatCertificateParticipantName,
+  formatCertificateTrainingName,
   generateBotReply,
   generateReferenceCode,
   getPathForRoute,
   parseRouteFromLocation,
+  sanitizeCertificateFilename,
   StudentTestimonial,
   validateInquiryForm,
 } from './academyLogic';
 
-test('parseRouteFromLocation and getPathForRoute resolve all 6 academy pages', () => {
+test('parseRouteFromLocation and getPathForRoute resolve all 7 academy pages', () => {
   assert.equal(parseRouteFromLocation('/'), 'home');
   assert.equal(parseRouteFromLocation('/programs'), 'programs');
   assert.equal(parseRouteFromLocation('/licensure/'), 'licensure');
   assert.equal(parseRouteFromLocation('/', '#simulation'), 'simulation');
   assert.equal(parseRouteFromLocation('/faculty'), 'faculty');
   assert.equal(parseRouteFromLocation('/admissions'), 'admissions');
+  assert.equal(parseRouteFromLocation('/certificates'), 'certificates');
   assert.equal(parseRouteFromLocation('/unknown-page'), 'home');
 
   assert.equal(getPathForRoute('home'), '/');
   assert.equal(getPathForRoute('programs'), '/programs');
   assert.equal(getPathForRoute('admissions'), '/admissions');
+  assert.equal(getPathForRoute('certificates'), '/certificates');
 });
 
 test('filterPrograms returns all programmes when group is all and query is empty', () => {
@@ -250,4 +257,31 @@ test('SIMULATION_STATIONS and CLINICAL_JOURNEY_STEPS map cleanly to valid academ
   assert.equal(CLINICAL_JOURNEY_STEPS.length, 4);
 });
 
+test('certificate formatting, filename sanitization, and escaped HTML export work accurately', () => {
+  assert.equal(formatCertificateParticipantName('  Pratibha Thapa  '), 'Pratibha Thapa');
+  assert.equal(formatCertificateParticipantName('   '), "[ Participant's Full Name ]");
+
+  assert.equal(
+    formatCertificateTrainingName('Infection Prevention & Control'),
+    'INFECTION PREVENTION & CONTROL'
+  );
+  assert.equal(formatCertificateTrainingName(''), 'INFECTION PREVENTION TRAINING');
+
+  assert.equal(sanitizeCertificateFilename('Sita Gurung'), 'sita-gurung-certificate.html');
+  assert.equal(sanitizeCertificateFilename('   '), 'enlight-academy-certificate.html');
+
+  const html = buildCertificateHtmlDocument(
+    {
+      ...DEFAULT_CERTIFICATE_DRAFT,
+      participantName: 'Ramesh <script>alert(1)</script> Koirala',
+      trainingName: 'AHA ACLS & BLS Training',
+    },
+    'https://example.com/logo.png'
+  );
+
+  assert.ok(html.includes('Ramesh &lt;script&gt;alert(1)&lt;/script&gt; Koirala'));
+  assert.ok(html.includes('AHA ACLS &amp; BLS TRAINING'));
+  assert.ok(html.includes('MRS. SAHARA ACHARYA'));
+  assert.ok(!html.includes('<script>alert(1)</script>'));
+});
 

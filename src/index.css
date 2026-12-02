@@ -67,3 +67,35 @@
   }
 }
 
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .certificate-print-wrapper {
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .certificate-print-sheet {
+    transform: scale(0.755) !important;
+    transform-origin: top center !important;
+  }
+}

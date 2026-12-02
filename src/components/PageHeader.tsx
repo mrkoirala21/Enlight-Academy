@@ -17,7 +17,7 @@ export function PageHeader({
   onNavigate,
 }: PageHeaderProps) {
   return (
-    <section className="bg-[#F7F9F7] border-b border-[#DCE3DE]">
+    <section className="no-print bg-[#F7F9F7] border-b border-[#DCE3DE]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-4">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#4A5D52]">
           <button
