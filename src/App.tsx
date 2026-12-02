@@ -90,10 +90,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#102018]">
+    <div className="app-shell min-h-screen flex flex-col bg-white text-[#102018]">
       <Navbar currentRoute={currentRoute} onNavigate={navigateTo} />
 
-      <main className="flex-1">
+      <main className="app-main flex-1">
         {currentRoute === 'home' && (
           <>
             <AcademicUpdatesBanner

@@ -10,6 +10,7 @@ import {
   SIMULATION_STATIONS,
 } from '../data/academyData';
 import {
+  A4_PRINT_SPEC,
   buildCertificateHtmlDocument,
   buildWhatsAppUrl,
   countFaqsByTopic,
@@ -283,5 +284,23 @@ test('certificate formatting, filename sanitization, and escaped HTML export wor
   assert.ok(html.includes('AHA ACLS &amp; BLS TRAINING'));
   assert.ok(html.includes('MRS. SAHARA ACHARYA'));
   assert.ok(!html.includes('<script>alert(1)</script>'));
+  assert.ok(html.includes('@page { size: A4 portrait; margin: 0; }'));
+  assert.ok(html.includes('width: 210mm;'));
+  assert.ok(html.includes('height: 297mm;'));
+  assert.ok(html.includes(`transform: scale(${A4_PRINT_SPEC.printScale});`));
+});
+
+test('A4_PRINT_SPEC preserves exact ISO 216 A4 portrait proportions for printing', () => {
+  const canvasRatio = A4_PRINT_SPEC.canvasWidthPx / A4_PRINT_SPEC.canvasHeightPx;
+  const a4Ratio = A4_PRINT_SPEC.widthMm / A4_PRINT_SPEC.heightMm;
+  assert.ok(Math.abs(canvasRatio - a4Ratio) < 0.001);
+
+  const printedWidthPx96Dpi = A4_PRINT_SPEC.canvasWidthPx * A4_PRINT_SPEC.printScale;
+  const printedHeightPx96Dpi = A4_PRINT_SPEC.canvasHeightPx * A4_PRINT_SPEC.printScale;
+  const expectedA4WidthPx96Dpi = (A4_PRINT_SPEC.widthMm * 96) / 25.4;
+  const expectedA4HeightPx96Dpi = (A4_PRINT_SPEC.heightMm * 96) / 25.4;
+
+  assert.ok(Math.abs(printedWidthPx96Dpi - expectedA4WidthPx96Dpi) < 0.05);
+  assert.ok(Math.abs(printedHeightPx96Dpi - expectedA4HeightPx96Dpi) < 0.05);
 });
 

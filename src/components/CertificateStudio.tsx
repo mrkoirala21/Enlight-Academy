@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Award, Download, Printer, RotateCcw } from 'lucide-react';
 import { ACADEMY_FACTS, COURSE_PROGRAMS } from '../data/academyData';
 import {
+  A4_PRINT_SPEC,
   buildCertificateHtmlDocument,
   CertificateDraft,
   DEFAULT_CERTIFICATE_DRAFT,
@@ -10,8 +11,8 @@ import {
   sanitizeCertificateFilename,
 } from '../utils/academyLogic';
 
-const CERT_CANVAS_WIDTH = 1050;
-const CERT_CANVAS_HEIGHT = 1485;
+const CERT_CANVAS_WIDTH = A4_PRINT_SPEC.canvasWidthPx;
+const CERT_CANVAS_HEIGHT = A4_PRINT_SPEC.canvasHeightPx;
 
 const TRAINING_PRESETS: string[] = [
   'INFECTION PREVENTION TRAINING',
@@ -89,8 +90,8 @@ export function CertificateStudio() {
   const scaledWidth = Math.round(CERT_CANVAS_WIDTH * previewScale);
 
   return (
-    <section className="py-12 lg:py-16 bg-white border-b border-[#DCE3DE]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <section className="certificate-studio-section py-12 lg:py-16 bg-white border-b border-[#DCE3DE]">
+      <div className="certificate-studio-grid max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Live Participant & Training Details Editor */}
         <div className="no-print lg:col-span-5 bg-[#F7F9F7] border border-[#DCE3DE] rounded-xl p-6 space-y-6">
           <div className="space-y-1.5 pb-4 border-b border-[#DCE3DE]">
@@ -301,7 +302,7 @@ export function CertificateStudio() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#164424] hover:bg-[#0F3119] rounded-md transition-colors cursor-pointer"
               >
                 <Printer className="h-4 w-4" aria-hidden="true" />
-                <span>Print / Save PDF</span>
+                <span>Print A4 / Save PDF</span>
               </button>
               <button
                 type="button"
@@ -325,10 +326,10 @@ export function CertificateStudio() {
         </div>
 
         {/* Right Column: Live Scaled Portrait Certificate Preview */}
-        <div className="lg:col-span-7 space-y-3">
+        <div className="certificate-preview-column lg:col-span-7 space-y-3">
           <div className="no-print flex items-center justify-between text-xs text-[#4A5D52]">
             <span>Live A4 Certificate Preview (click participant or training name to edit)</span>
-            <span className="font-mono tabular-nums">1050 × 1485 px</span>
+            <span className="font-mono tabular-nums">A4 Portrait · 210 × 297 mm</span>
           </div>
 
           <div
@@ -340,7 +341,7 @@ export function CertificateStudio() {
                 width: `${scaledWidth}px`,
                 height: `${scaledHeight}px`,
               }}
-              className="relative shrink-0 shadow-sm"
+              className="certificate-print-stage relative shrink-0 shadow-sm"
             >
               <div
                 data-testid="certificate-preview-canvas"
@@ -521,7 +522,7 @@ export function CertificateStudio() {
                     background: 'transparent',
                     cursor: 'pointer',
                   }}
-                  className="hover:bg-[#123A22]/5 rounded transition-colors"
+                  className="certificate-interactive-target hover:bg-[#123A22]/5 rounded transition-colors"
                 >
                   {displayParticipant}
                 </button>
@@ -555,7 +556,7 @@ export function CertificateStudio() {
                       textDecorationColor: 'rgba(18, 58, 34, 0.25)',
                       textUnderlineOffset: '5px',
                     }}
-                    className="hover:bg-[#123A22]/5 rounded px-1 transition-colors inline"
+                    className="certificate-interactive-target hover:bg-[#123A22]/5 rounded px-1 transition-colors inline"
                   >
                     {displayTraining}
                   </button>{' '}

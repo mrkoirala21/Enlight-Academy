@@ -500,6 +500,15 @@ export function sanitizeCertificateFilename(participantName: string): string {
   return slug ? `${slug}-certificate.html` : 'enlight-academy-certificate.html';
 }
 
+export const A4_PRINT_SPEC = {
+  widthMm: 210,
+  heightMm: 297,
+  canvasWidthPx: 1050,
+  canvasHeightPx: 1485,
+  // 210mm at 96 CSS DPI = 793.700787px -> 793.700787 / 1050 = 0.7559055
+  printScale: 0.7559055,
+} as const;
+
 export function buildCertificateHtmlDocument(draft: CertificateDraft, logoUrl: string): string {
   const participant = escapeHtml(formatCertificateParticipantName(draft.participantName));
   const training = escapeHtml(formatCertificateTrainingName(draft.trainingName));
@@ -520,12 +529,65 @@ export function buildCertificateHtmlDocument(draft: CertificateDraft, logoUrl: s
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Mukta:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4 portrait; margin: 0; }
-  body { margin: 0; background: #f4f6f4; display: flex; justify-content: center; padding: 24px; font-family: 'Mukta', sans-serif; }
-  @media print { body { background: #ffffff; padding: 0; } }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6f4;
+    font-family: 'Mukta', sans-serif;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  .a4-stage {
+    width: ${A4_PRINT_SPEC.canvasWidthPx}px;
+    height: ${A4_PRINT_SPEC.canvasHeightPx}px;
+    box-shadow: 0 12px 32px rgba(16, 32, 24, 0.12);
+    background: #ffffff;
+  }
+  .certificate-sheet {
+    position: relative;
+    width: ${A4_PRINT_SPEC.canvasWidthPx}px;
+    height: ${A4_PRINT_SPEC.canvasHeightPx}px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: 'Mukta', sans-serif;
+  }
+  @media print {
+    html, body {
+      width: ${A4_PRINT_SPEC.widthMm}mm;
+      height: ${A4_PRINT_SPEC.heightMm}mm;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      display: block;
+    }
+    .a4-stage {
+      width: ${A4_PRINT_SPEC.widthMm}mm;
+      height: ${A4_PRINT_SPEC.heightMm}mm;
+      overflow: hidden;
+      box-shadow: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .certificate-sheet {
+      transform: scale(${A4_PRINT_SPEC.printScale});
+      transform-origin: top left;
+    }
+  }
 </style>
 </head>
 <body>
-<div style="position: relative; width: 1050px; height: 1485px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; font-family: 'Mukta', sans-serif;">
+<div class="a4-stage">
+<div class="certificate-sheet">
   <svg width="300" height="300" viewBox="0 0 320 320" style="position: absolute; top: 18px; left: 18px;" aria-hidden="true">
     <polygon points="0,0 320,0 0,320" fill="#123A22"></polygon>
     <polygon points="0,0 230,0 0,230" fill="#7FA9D6"></polygon>
@@ -580,6 +642,7 @@ export function buildCertificateHtmlDocument(draft: CertificateDraft, logoUrl: s
     <div style="display: inline-block; border-bottom: 2px solid #123A22; font-weight: 700; font-size: 22px; color: #123A22; padding: 0 10px 4px 10px;">${completionDate}</div>
     <div style="font-weight: 700; font-size: 20px; color: #2C2C2C; margin-top: 6px;">Date of completion</div>
   </div>
+</div>
 </div>
 </body>
 </html>`;
